@@ -23,6 +23,6 @@ include_directories( ${OpenCV_INCLUDE_DIRS} )
 
 include_directories(./includes)
 
-add_executable(${PROJECT_NAME} ./main.cpp ./armor_detector.cpp)
+add_executable(${PROJECT_NAME} ./src/main.cpp ./src/armor_detector.cpp)
 
 target_link_libraries( ${PROJECT_NAME} ${OpenCV_LIBS} )

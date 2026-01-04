@@ -33,9 +33,9 @@ enum class EnemyColor {RED = 0,BLUE = 1,WHITE = 2,};
 // Light parameter
 class  LightParams{
 public:
-    LightParams(double min_ratio = 0.08,double max_ratio = 0.4,double max_angle = 40.0,int color_diff_thresh = 25){
+    LightParams(double min_rati = 0.08,double max_ratio = 0.4,double max_angle = 40.0,int color_diff_thresh = 25){
         // width / height
-        this -> min_ratio = min_ratio;
+        this -> min_ratio = min_rati;
         this -> max_ratio = max_ratio;
         // vertical angle
         this -> max_angle = max_angle;
@@ -220,16 +220,16 @@ struct Armor {
 //          //
 //////////////
 
-class Deterctor{
+class Detector{
 public:
-    Deterctor(LightParams light_params,ArmorParams armor_params,int binary_thres,EnemyColor ourColor,bool is_drawArmor = true){
+    Detector(LightParams light_params,ArmorParams armor_params,int binary_thres,EnemyColor ourColor,bool is_drawArmor = true){
         this -> light_params = light_params;
         this -> armor_params = armor_params;
         this -> binary_thres = binary_thres;
         this -> ourColor = ourColor;
         this -> is_drawArmor = is_drawArmor;
     }
-    void deterct(const Mat &input,const string picName = "result");
+    void detect(const Mat &input,const string picName = "result");
 
 
     Mat resultPic;
